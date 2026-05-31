@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Melbourne Global Pathways Decision Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Dashboard navigation">
+        <div class="brand">
+          <div class="brand-mark">M</div>
+          <div>
+            <p class="eyebrow">University of Melbourne</p>
+            <h1>Global Pathways Command Centre</h1>
+          </div>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="markets">Markets</button>
+          <button class="tab" data-tab="institutions">Institutions</button>
+          <button class="tab" data-tab="disciplines">Disciplines</button>
+          <button class="tab" data-tab="portfolio">Portfolio</button>
+          <button class="tab" data-tab="sources">Evidence</button>
+        </nav>
+        <div class="sidebar-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Evidence-backed prototype</strong>
+            <p>Seed dataset references UNESCO UIS, World Bank, Australian Government Education, rankings, and Melbourne partnership sources.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Transnational education · global pathways · offshore partnerships</p>
+            <h2>Decide where Melbourne should build, partner, transfer, or articulate next.</h2>
+            <p class="hero-copy">A decision dashboard for comparing markets, institutions, disciplines, delivery models, risk posture, and an editable recommended portfolio.</p>
+          </div>
+          <div class="hero-panel">
+            <span>Strategic objective</span>
+            <strong>Diversify durable global enrolment and research pathways without compromising academic quality.</strong>
+          </div>
+        </header>
+
+        <section class="controls-panel" aria-label="Decision model controls">
+          <div>
+            <label for="riskTolerance">Risk tolerance</label>
+            <select id="riskTolerance">
+              <option value="balanced">Balanced</option>
+              <option value="low">Low risk</option>
+              <option value="growth">Growth seeking</option>
+            </select>
+          </div>
+          <div>
+            <label for="modelFilter">Preferred model</label>
+            <select id="modelFilter">
+              <option value="all">All TNE/pathway models</option>
+              <option value="Dual degree">Dual degree</option>
+              <option value="Joint degree">Joint degree</option>
+              <option value="Structured transfer">Structured transfer</option>
+              <option value="Articulation">Articulation</option>
+              <option value="Joint institute">Joint institute</option>
+            </select>
+          </div>
+          <div class="weight-control">
+            <label for="marketWeight">Market weight <span id="marketWeightValue">40%</span></label>
+            <input id="marketWeight" type="range" min="20" max="60" value="40" />
+          </div>
+          <div class="weight-control">
+            <label for="qualityWeight">Institution quality weight <span id="qualityWeightValue">35%</span></label>
+            <input id="qualityWeight" type="range" min="20" max="60" value="35" />
+          </div>
+          <button class="primary-action" id="resetPortfolio">Reset portfolio</button>
+        </section>
+
+        <section class="tab-panel active" id="overview">
+          <div class="kpi-grid" id="kpis"></div>
+          <div class="grid two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Priority market heatmap</p>
+                  <h3>Attractiveness vs execution risk</h3>
+                </div>
+              </div>
+              <div id="marketScatter" class="scatter" role="img" aria-label="Market attractiveness and risk scatterplot"></div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Recommended operating posture</p>
+                  <h3>What to do next</h3>
+                </div>
+              </div>
+              <div id="strategyStack" class="strategy-stack"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="markets">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Markets</p>
+              <h3>Country attractiveness ranking</h3>
+            </div>
+            <p>Composite score blends demand, policy openness, Australia pipeline, tertiary growth, English readiness, affordability, risk, and strategic fit.</p>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr><th>Rank</th><th>Market</th><th>Score</th><th>Best-fit models</th><th>Evidence signals</th><th>Risk</th></tr>
+              </thead>
+              <tbody id="marketRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="institutions">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Institutions</p>
+              <h3>Partner short-list</h3>
+            </div>
+            <p>Ranks institutions by reputation, complementarity, governance readiness, pathway fit, and existing Melbourne adjacency.</p>
+          </div>
+          <div class="institution-toolbar">
+            <input id="institutionSearch" type="search" placeholder="Search by institution, country, model, or discipline" />
+          </div>
+          <div class="institution-grid" id="institutionGrid"></div>
+        </section>
+
+        <section class="tab-panel" id="disciplines">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Disciplines</p>
+              <h3>Degree and pathway fit</h3>
+            </div>
+            <p>Maps priority disciplines to the TNE models most likely to protect quality, create student demand, and support partner capacity.</p>
+          </div>
+          <div class="discipline-grid" id="disciplineGrid"></div>
+        </section>
+
+        <section class="tab-panel" id="portfolio">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Editable portfolio</p>
+              <h3>Recommended initiatives</h3>
+            </div>
+            <p>Adjust priority, owner, stage, and notes; changes are stored locally in the browser for decision workshops.</p>
+          </div>
+          <div class="portfolio-layout">
+            <div class="card">
+              <div class="card-header">
+                <h3>Portfolio mix</h3>
+                <button class="secondary-action" id="addInitiative">Add initiative</button>
+              </div>
+              <div id="portfolioBoard" class="portfolio-board"></div>
+            </div>
+            <aside class="card recommendation-card">
+              <p class="eyebrow">Decision rules</p>
+              <ul>
+                <li>Use joint institutes only when academic control, local approvals, and long-term demand are all strong.</li>
+                <li>Prefer structured transfer where partner curriculum is strong but Melbourne needs onshore completion.</li>
+                <li>Use articulation pathways for scalable, lower-risk pipelines into defined Melbourne degrees.</li>
+                <li>Reserve dual/joint degrees for high-trust research partners with aligned assessment governance.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="sources">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Evidence and model governance</p>
+              <h3>Verified source register</h3>
+            </div>
+            <p>Use this tab as the audit trail for each data refresh and as a handover list for production API integrations.</p>
+          </div>
+          <div class="sources-grid" id="sourceGrid"></div>
+          <article class="card methodology">
+            <h3>Scoring methodology</h3>
+            <p>The dashboard calculates an initiative score from market attractiveness, institution quality, discipline fit, risk-adjusted feasibility, and strategic diversification. The controls above let leaders rebalance the model during a workshop; production deployment should connect these fields to live source APIs and institutional CRM records.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
